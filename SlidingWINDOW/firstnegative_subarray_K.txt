@@ -1,0 +1,342 @@
+Let's take the optimized code and walk through it line by line.
+________________________________________
+Code
+from collections import deque
+def first_negative(arr, k):
+    q = deque()
+    result = []
+    for i in range(len(arr)):
+        if arr[i] < 0:
+            q.append(i)
+        if i >= k - 1:
+            while q and q[0] <= i - k:
+                q.popleft()
+            if q:
+                result.append(arr[q[0]])
+            else:
+                result.append(0)
+    return result
+________________________________________
+Input
+arr = [12, -1, -7, 8, -15, 30, 16, 28]
+k = 3
+________________________________________
+Step 1
+from collections import deque
+Imports queue.
+Think:
+Queue
+Front -> oldest negative
+Back  -> newest negative
+________________________________________
+Step 2
+q = deque()
+Create empty queue.
+Initially:
+q = []
+We'll store indices of negative numbers.
+Not values.
+Example:
+Array
+Index : 0   1   2   3
+Value :12  -1  -7  8
+Queue stores:
+[1,2]
+Not:
+[-1,-7]
+________________________________________
+Step 3
+result = []
+Stores answers.
+Initially:
+result = []
+________________________________________
+Main Loop
+for i in range(len(arr)):
+Runs:
+i = 0
+i = 1
+i = 2
+i = 3
+i = 4
+i = 5
+i = 6
+i = 7
+________________________________________
+Iteration 1
+i = 0
+arr[0]=12
+Check:
+if arr[i] < 0:
+12 < 0
+False
+Queue remains:
+[]
+________________________________________
+Check window:
+if i >= k-1
+0 >= 2
+False
+Window not completed.
+Move ahead.
+________________________________________
+Iteration 2
+i = 1
+arr[1]=-1
+Negative.
+q.append(i)
+Queue becomes:
+[1]
+Means:
+Negative number found at index 1
+________________________________________
+Window?
+1 >= 2
+False
+Not complete.
+________________________________________
+Iteration 3
+i = 2
+arr[2]=-7
+Negative.
+q.append(2)
+Queue:
+[1,2]
+________________________________________
+Now:
+i=2
+2>=2
+True
+First window completed.
+Window:
+[12,-1,-7]
+________________________________________
+Remove Outdated Negatives
+while q and q[0] <= i-k:
+Calculate:
+i-k
+2-3
+=-1
+Check:
+q[0]=1
+1 <= -1
+False
+No removal.
+Queue:
+[1,2]
+________________________________________
+Get First Negative
+result.append(arr[q[0]])
+Front of queue:
+q[0]=1
+Value:
+arr[1]
+=-1
+Result:
+[-1]
+________________________________________
+Iteration 4
+i = 3
+arr[3]=8
+Not negative.
+Queue:
+[1,2]
+________________________________________
+Window:
+[-1,-7,8]
+Complete.
+________________________________________
+Remove expired negatives.
+i-k
+3-3
+=0
+Check:
+q[0]=1
+1<=0 ?
+False
+No removal.
+Queue:
+[1,2]
+________________________________________
+Answer:
+arr[q[0]]
+arr[1]
+=-1
+Result:
+[-1,-1]
+________________________________________
+Iteration 5
+i = 4
+arr[4]=-15
+Negative.
+q.append(4)
+Queue:
+[1,2,4]
+________________________________________
+Current window:
+[-7,8,-15]
+Notice:
+-1
+is no longer inside window.
+Must remove.
+________________________________________
+Calculate:
+i-k
+4-3
+=1
+Check:
+q[0]=1
+1<=1
+True
+Remove.
+q.popleft()
+Queue:
+[2,4]
+________________________________________
+Check again:
+q[0]=2
+2<=1
+False
+Stop.
+________________________________________
+Now first negative:
+q[0]=2
+Value:
+arr[2]=-7
+Add:
+result
+[-1,-1,-7]
+________________________________________
+Iteration 6
+i = 5
+arr[5]=30
+Queue:
+[2,4]
+________________________________________
+Window:
+[8,-15,30]
+________________________________________
+Remove expired.
+i-k
+5-3
+=2
+Check:
+q[0]=2
+2<=2
+True
+Remove.
+Queue:
+[4]
+________________________________________
+First negative:
+arr[4]
+=-15
+Result:
+[-1,-1,-7,-15]
+________________________________________
+Iteration 7
+i = 6
+arr[6]=16
+Queue:
+[4]
+________________________________________
+Window:
+[-15,30,16]
+________________________________________
+Remove expired.
+6-3
+=3
+Check:
+4<=3
+False
+No removal.
+________________________________________
+First negative:
+arr[4]
+=-15
+Result:
+[-1,-1,-7,-15,-15]
+________________________________________
+Iteration 8
+i = 7
+arr[7]=28
+Queue:
+[4]
+________________________________________
+Window:
+[30,16,28]
+________________________________________
+Remove expired.
+7-3
+=4
+Check:
+4<=4
+True
+Remove.
+Queue:
+[]
+________________________________________
+Queue empty.
+if q:
+False.
+Execute:
+result.append(0)
+Result:
+[-1,-1,-7,-15,-15,0]
+________________________________________
+Most Important Line
+This line confuses many people:
+while q and q[0] <= i-k:
+Meaning:
+Remove indices that have moved outside the current window.
+Example:
+Window size:
+k=3
+Current:
+i=4
+Window:
+[2,3,4]
+Valid indices:
+2,3,4
+Anything less than:
+2
+must be removed.
+Formula:
+Window Start
+= i-k+1
+= 4-3+1
+=2
+Equivalent condition:
+q[0] < window_start
+or
+q[0] <= i-k
+Both mean the same thing.
+________________________________________
+Why Do We Store Indices?
+Because we need to know:
+Is this negative still inside current window?
+Values alone can't tell us.
+Example:
+[-1,-1,-1]
+Which -1 left the window?
+Impossible to know.
+Indices solve that.
+[0,1,2]
+Now we know exactly which one left.
+________________________________________
+Final Mental Model
+Queue stores indices of negatives only.
+Front of queue
+      ↓
+[2,4,7]
+arr[2] = First negative in current window
+As window moves:
+Old negatives leave front
+New negatives enter back
+That's why the solution becomes:
+O(n)
+because every index is:
+    inserted once
+    removed once
+and never processed again.
+
