@@ -1,0 +1,99 @@
+Sure! Let's complete the entire dry run, step by step. We'll use the same example.
+nums = [4, 2, -3, 1, 2, 1]
+k = 3
+Our goal: Find the longest continuous subarray whose sum is 3.
+1. Initial setup
+prefix_sum = 0
+max_length = 0
+seen = {0: -1}
+Remember:
+•	prefix_sum = running total.
+•	seen = notebook containing previous prefix sums and their earliest indices.
+•	max_length = longest subarray found so far.
+2. Complete dry run
+Index 0 — Number = 4
+•	Prefix sum = 0 + 4 = 4
+•	Required sum = 4 - 3 = 1
+•	Is 1 in HashMap? No.
+•	Store 4: 0.
+HashMap: {0:-1, 4:0}
+Max length = 0
+Index 1 — Number = 2
+•	Prefix sum = 4 + 2 = 6
+•	Required sum = 6 - 3 = 3
+•	Is 3 in HashMap? No.
+•	Store 6: 1.
+HashMap: {0:-1, 4:0, 6:1}
+Max length = 0
+Index 2 — Number = -3
+•	Prefix sum = 6 + (-3) = 3
+•	Required sum = 3 - 3 = 0
+•	Is 0 in HashMap? Yes! Its index is -1.
+•	Length = 2 - (-1) = 3
+•	Update max length = 3.
+•	Store 3: 2.
+HashMap: {0:-1, 4:0, 6:1, 3:2}
+Longest length = 3
+Subarray: [4, 2, -3]
+Sum = 4 + 2 - 3 = 3.
+Index 3 — Number = 1
+•	Prefix sum = 3 + 1 = 4
+•	Required sum = 4 - 3 = 1
+•	Is 1 in HashMap? No.
+•	Store nothing because prefix sum 4 is already present at index 0.
+HashMap: {0:-1, 4:0, 6:1, 3:2}
+Max length = 3
+Important: We keep the earliest index of prefix sum 4. We do not replace index 0 with index 3.
+Index 4 — Number = 2
+•	Prefix sum = 4 + 2 = 6
+•	Required sum = 6 - 3 = 3
+•	Is 3 in HashMap? Yes! Its earliest index is 2.
+•	Length = 4 - 2 = 2
+•	Max length remains 3.
+•	Don't replace the earlier index of prefix sum 6.
+HashMap: {0:-1, 4:0, 6:1, 3:2}
+Max length = 3
+Subarray found: [1, 2], sum = 3.
+Index 5 — Number = 1
+•	Prefix sum = 6 + 1 = 7
+•	Required sum = 7 - 3 = 4
+•	Is 4 in HashMap? Yes! Its earliest index is 0.
+•	Length = 5 - 0 = 5
+•	Update max length = 5.
+•	Store 7: 5.
+HashMap: {0:-1, 4:0, 6:1, 3:2, 7:5}
+Longest length = 5
+Subarray: [2, -3, 1, 2, 1]
+Sum = 2 - 3 + 1 + 2 + 1 = 3.
+3. Summary table
+Here is the entire process in one table:
+Index	Number	Prefix sum	Required sum	Found in map?	Length	Max length
+0	4	4	1	No	—	0
+1	2	6	3	No	—	0
+2	-3	3	0	Yes	3	3
+3	1	4	1	No	—	3
+4	2	6	3	Yes	2	3
+5	1	7	4	Yes	5	5
+FINAL ANSWER
+5
+Longest subarray:
+[2, -3, 1, 2, 1]
+4. Now understand the most important moment
+Look carefully at index 5.
+Our current prefix sum was 7.
+We wanted a subarray sum of 3.
+So we searched for:
+\[ 7-3=4 \]
+We found 4 in our HashMap at index 0.
+That tells us everything after index 0, up to index 5, adds up to 3.
+This is the real intuition: Instead of checking every possible subarray, we remember previous totals and use subtraction to discover the subarray we need.
+5. One important thing about the code
+This condition:
+if prefix_sum not in seen:
+    seen[prefix_sum] = i
+means:
+"Only remember the first time I see a prefix sum."
+Why? Because an earlier index gives us a longer subarray.
+For example, prefix sum 4 appeared at index 0 and index 3. We keep index 0 because it helps us find a longer subarray later.
+My suggestion: Don't rush to the next DSA problem yet. Try writing this code yourself without looking at the solution. If you understand why we calculate prefix_sum - k and why we store the earliest index, you've understood the core of this pattern.
+
