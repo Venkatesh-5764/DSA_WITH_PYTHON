@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mistral AI Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>MISTRAL AI</h1>
+            <p>Interactive 3D AI Assistant</p>
+        </header>
+
+        <div class="orb-container" id="orbContainer">
+
+            <div class="orb" id="orb">
+                <div class="orb-core"></div>
+                <div class="ring ring-one"></div>
+                <div class="ring ring-two"></div>
+                <div class="ring ring-three"></div>
+            </div>
+
+        </div>
+
+        <div class="status" id="status">
+            ● AI Ready
+        </div>
+
+        <div class="chat-box" id="chatBox">
+
+            <div class="message bot">
+                Hello! I'm your Mistral AI assistant.
+                What would you like to explore?
+            </div>
+
+        </div>
+
+        <form class="input-area" id="chatForm">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask me anything..."
+                autocomplete="off"
+                maxlength="10000"
+                required
+            >
+
+            <button type="submit" id="sendButton">
+                Send
+            </button>
+
+        </form>
+
+        <div class="controls">
+
+            <button type="button" id="speakButton">
+                🔊 Speak Response
+            </button>
+
+            <button type="button" id="clearButton">
+                Clear Chat
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
